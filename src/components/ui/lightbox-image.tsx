@@ -66,12 +66,17 @@ export function LightboxImage({
         role="img"
         aria-label={alt || "Image unavailable"}
         className={cn(
-          "flex items-center justify-center overflow-hidden bg-muted text-muted-foreground",
+          "relative overflow-hidden bg-muted text-muted-foreground",
           disabled && className,
           wrapperClassName
         )}
       >
-        <ImageOff aria-hidden="true" className="h-1/3 max-h-12 w-1/3 max-w-12 opacity-60" />
+        {/* Gives auto-height consumers (detail heroes) a height; capped by sized ones. */}
+        <div aria-hidden="true" className="h-[72px] max-h-full" />
+        {/* Centered on its own element so consumer display classes (sm:block) can't undo it. */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <ImageOff aria-hidden="true" className="h-1/3 max-h-12 w-1/3 max-w-12 opacity-60" />
+        </div>
       </div>
     );
   }

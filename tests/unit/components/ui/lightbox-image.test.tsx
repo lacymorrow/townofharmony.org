@@ -63,6 +63,44 @@ describe("LightboxImage failure fallback", () => {
     expect(screen.getByRole("img", { name: alt })).toHaveClass("h-10", "w-10");
   });
 
+  // jsdom has no layout, so these pin the structure that makes layout work.
+  it("keeps the icon centered when the consumer passes sm:block", () => {
+    render(
+      <LightboxImage
+        src={src}
+        alt={alt}
+        wrapperClassName="hidden sm:block w-32 min-h-[64px] shrink-0"
+      />
+    );
+
+    fireEvent.error(screen.getByAltText(alt));
+
+    const placeholder = screen.getByRole("img", { name: alt, hidden: true });
+    expect(placeholder).toHaveClass("hidden", "sm:block", "relative");
+    const centerer = placeholder.querySelector("svg")?.parentElement;
+    expect(centerer).not.toBe(placeholder);
+    expect(centerer).toHaveClass("absolute", "inset-0", "flex", "items-center", "justify-center");
+  });
+
+  it("gives an auto-height placeholder a height without overflowing sized ones", () => {
+    render(<LightboxImage src={src} alt={alt} wrapperClassName="w-full" />);
+
+    fireEvent.error(screen.getByAltText(alt));
+
+    const placeholder = screen.getByRole("img", { name: alt });
+    expect(placeholder.firstElementChild).toHaveClass("h-[72px]", "max-h-full");
+  });
+
+  it("lets an absolutely positioned consumer override the relative base", () => {
+    render(<LightboxImage src={src} alt={alt} wrapperClassName="absolute inset-0" />);
+
+    fireEvent.error(screen.getByAltText(alt));
+
+    const placeholder = screen.getByRole("img", { name: alt });
+    expect(placeholder).toHaveClass("absolute");
+    expect(placeholder).not.toHaveClass("relative");
+  });
+
   it("gives a new src a fresh attempt after a failure", () => {
     const { rerender } = render(<LightboxImage src={src} alt={alt} wrapperClassName="h-12 w-12" />);
     fireEvent.error(screen.getByAltText(alt));
