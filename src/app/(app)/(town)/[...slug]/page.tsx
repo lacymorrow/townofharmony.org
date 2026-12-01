@@ -14,10 +14,11 @@ import { siteConfig } from "@/config/site-config";
 import { env } from "@/env";
 import { getBuilderPageContent } from "@/lib/builder-data-server";
 import { RenderBuilderContent } from "@/lib/builder-io/builder-io";
+import { getNews } from "@/lib/town-data";
 import "@/styles/builder-io.css";
 import type { BuilderContent } from "@builder.io/sdk";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 // Paths handled by explicit Next.js routes — excluded from generateStaticParams
 // so Builder.io doesn't shadow them.
@@ -164,6 +165,15 @@ export default async function TownCatchAllPage({
 }: PageProps) {
   const [params, searchParams] = await Promise.all([paramsPromise, searchParamsPromise]);
   const isPreview = "builder.preview" in searchParams;
+
+  // LAC-9472: /news is an empty page until the town publishes an article, so send
+  // visitors home until then. The redirect lifts itself on the first article.
+  // Adding /news to the sitemap and the navigation is still a manual step.
+  if (!isPreview && params.slug.join("/") === "news") {
+    const { totalDocs } = await getNews({ limit: 1 });
+    if (totalDocs === 0) redirect("/");
+  }
+
   const content = await getBuilderContent(params.slug);
 
   if (!content && !isPreview) {

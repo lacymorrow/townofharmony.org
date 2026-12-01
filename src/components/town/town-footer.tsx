@@ -3,6 +3,7 @@ import { DataLink } from "@/components/primitives/data-link";
 
 import { AddressCopyButton } from "@/components/town/address-copy-button";
 import { PhoneCopyButton } from "@/components/town/phone-copy-button";
+import { routes } from "@/config/routes";
 import { navigation as defaultNavData } from "@/data/town/navigation";
 import { renderCopyright } from "@/data/town/settings";
 import type { TownNavigation, TownSettings } from "@/data/town/types";
@@ -34,7 +35,11 @@ export function TownFooter({
         <div className="mb-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           {/* Town Info */}
           <div>
-            <p className="mb-2 font-serif text-xl font-bold text-white">{settings.siteTitle}</p>
+            <p className="mb-2 font-serif text-xl font-bold text-white">
+              <DataLink href={routes.about} className="transition-colors hover:text-wheat">
+                {settings.siteTitle}
+              </DataLink>
+            </p>
             <p className="mb-2 text-sm leading-relaxed">
               {settings.branding.tagline} Serving our community since{" "}
               {settings.branding.established}.

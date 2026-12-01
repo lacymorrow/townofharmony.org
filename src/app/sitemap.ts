@@ -50,6 +50,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${baseUrl}/resources/community-center-reservation`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/resources/park-reservation`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     ...(buildTimeFeatures.BUSINESS_ENABLED
       ? [
           {
@@ -95,15 +107,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
-    });
-  }
-
-  if (buildTimeFeatures.NEWS_ENABLED) {
-    townRoutes.push({
-      url: `${baseUrl}${routes.town.news}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.7,
     });
   }
 
