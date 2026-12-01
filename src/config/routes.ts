@@ -240,10 +240,6 @@ export const redirects = async (): Promise<Redirect[]> => {
     },
     { source: "/elections", destination: "/our-team", permanent: false },
     { source: "/elections/", destination: "/our-team", permanent: false },
-    // LAC-9472: no news articles have ever been published, so /news is an empty page.
-    // Temporary on purpose. When the town publishes news, delete this, then add
-    // /news back to the sitemap and link it from the navigation.
-    { source: "/news", destination: "/", permanent: false },
     { source: "/privacy-policy", destination: "/privacy", permanent: true },
     { source: "/privacy-policy/", destination: "/privacy", permanent: true },
 

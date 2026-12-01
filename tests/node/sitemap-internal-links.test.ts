@@ -5,13 +5,10 @@ import { redirects } from "@/config/routes";
 const sitemapPaths = () => sitemap().map((entry) => new URL(entry.url).pathname);
 
 describe("sitemap and redirects (LAC-9472)", () => {
-  it("keeps the empty /news page out of the sitemap and redirects it temporarily", async () => {
+  it("keeps /news out of the sitemap and has no static redirect for it", async () => {
     expect(sitemapPaths()).not.toContain("/news");
-    expect(await redirects()).toContainEqual({
-      source: "/news",
-      destination: "/",
-      permanent: false,
-    });
+    // The redirect is conditional and lives in the catch-all page (news-empty-redirect.test.ts).
+    expect((await redirects()).map((r) => r.source)).not.toContain("/news");
   });
 
   it("lists /about and the reservation pages", () => {
