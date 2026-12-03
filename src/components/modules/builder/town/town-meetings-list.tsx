@@ -23,6 +23,11 @@ interface TownMeetingsListProps {
  */
 const PREFERRED_TYPE_ORDER = ["Council", "Planning", "Public Hearing", "Special Meeting"] as const;
 
+const isUpcomingMeeting = (meeting: TownMeeting): boolean => {
+  const day = toDateOnly(meeting.meetingDate);
+  return day === null || day >= getTodayString();
+};
+
 const STATUS_OPTIONS = [
   { value: "upcoming", label: "Upcoming" },
   { value: "past", label: "Past" },
@@ -296,6 +301,11 @@ export const TownMeetingsList = ({
                         {(meeting.videoUrl || meeting.audioUrl) && (
                           <span className="rounded-full bg-sage/10 px-2 py-0.5 text-xs text-sage-dark">
                             Recording Available
+                          </span>
+                        )}
+                        {meeting.agendaUrl && (
+                          <span className="rounded-full bg-sage/10 px-2 py-0.5 text-xs text-sage-dark">
+                            {isUpcomingMeeting(meeting) ? "Proposed Agenda" : "Agenda Available"}
                           </span>
                         )}
                         {(meeting.minutes || meeting.minutesUrl) && (

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { DocumentViewer } from "@/components/town/document-viewer";
 import type { TownMeeting } from "@/data/town/types";
 import { sanitizeHtml } from "@/lib/sanitize-html";
+import { getTodayString, toDateOnly } from "@/lib/date-only";
+
 import { formatTime } from "@/lib/utils";
 
 interface MeetingDetailBodyProps {
@@ -29,6 +31,10 @@ export const MeetingDetailBody = ({ meeting }: MeetingDetailBodyProps) => {
           timeZone: "UTC",
         })
       : "Date to be announced";
+
+  // Same day counts as upcoming: the agenda is still "proposed" until the meeting is over.
+  const dateOnly = toDateOnly(meeting.meetingDate);
+  const isProposed = dateOnly === null || dateOnly >= getTodayString();
 
   return (
     <section className="bg-warm-white py-12">
@@ -101,16 +107,44 @@ export const MeetingDetailBody = ({ meeting }: MeetingDetailBodyProps) => {
           </div>
         )}
 
-        {meeting.agenda && (
-          <div className="mb-8">
-            <h2 className="mb-3 font-serif text-lg font-bold text-sage-dark">Agenda</h2>
-            <div
-              className="prose prose-lg max-w-none rounded-xl border border-stone bg-cream p-6 text-sage-dark/85"
-              dangerouslySetInnerHTML={{ __html: sanitizeHtml(meeting.agenda) }}
-            />
+        {(meeting.agenda || meeting.agendaUrl) && (
+          <div className="mb-8" id="agenda">
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <h2 className="font-serif text-lg font-bold text-sage-dark">
+                {isProposed ? "Proposed Agenda" : "Agenda"}
+              </h2>
+              {meeting.agendaUrl && (
+                <a
+                  href={meeting.agendaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-sage hover:text-sage-dark"
+                >
+                  Download
+                </a>
+              )}
+            </div>
+            {isProposed && (
+              <p className="mb-3 text-sm text-sage-dark/70">
+                This agenda is proposed and may change before the meeting.
+              </p>
+            )}
+            {meeting.agenda && (
+              <div
+                className="prose prose-lg mb-3 max-w-none rounded-xl border border-stone bg-cream p-6 text-sage-dark/85"
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(meeting.agenda) }}
+              />
+            )}
+            {meeting.agendaUrl && (
+              <div className="h-[75svh] min-h-[480px] overflow-hidden rounded-xl border border-stone bg-white">
+                <DocumentViewer
+                  url={meeting.agendaUrl}
+                  title={`${isProposed ? "Proposed Agenda" : "Agenda"} - ${meeting.title}`}
+                />
+              </div>
+            )}
           </div>
         )}
-
         {(meeting.minutes || meeting.minutesUrl) && (
           <div className="mb-8">
             <div className="mb-3 flex items-center justify-between gap-4">
