@@ -59,7 +59,7 @@ export interface TownMeeting {
   id: number;
   title: string;
   slug: string;
-  type: "Council" | "Planning" | "Public Hearing";
+  type: "Council" | "Planning" | "Public Hearing" | "Special Meeting";
   meetingDate: string;
   meetingTime: string;
   location: string;

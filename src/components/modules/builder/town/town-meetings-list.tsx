@@ -21,7 +21,7 @@ interface TownMeetingsListProps {
  * sorted alphabetically after these — editors can add new types without a
  * code change.
  */
-const PREFERRED_TYPE_ORDER = ["Council", "Planning", "Public Hearing"] as const;
+const PREFERRED_TYPE_ORDER = ["Council", "Planning", "Public Hearing", "Special Meeting"] as const;
 
 const STATUS_OPTIONS = [
   { value: "upcoming", label: "Upcoming" },
@@ -49,6 +49,7 @@ const TYPE_BADGE_COLORS: Record<string, string> = {
   Council: "bg-sage/15 text-sage-dark border-sage/30",
   Planning: "bg-wheat/30 text-[#7A6520] border-wheat/50",
   "Public Hearing": "bg-barn-red/10 text-barn-red border-barn-red/20",
+  "Special Meeting": "bg-primary/10 text-primary border-primary/20",
 };
 
 const Pagination = ({
