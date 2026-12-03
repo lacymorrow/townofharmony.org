@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+/** Hidden honeypot input (LAC-6012). */
+export const HONEYPOT_FIELD = "website";
+
 export const contactFormSchema = z.object({
   name: z
     .string()
