@@ -64,6 +64,7 @@ export interface TownMeeting {
   meetingTime: string;
   location: string;
   agenda: string;
+  agendaUrl?: string;
   attendees: string[];
   isPublic: boolean;
   minutes?: string;

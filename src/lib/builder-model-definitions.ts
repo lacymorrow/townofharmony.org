@@ -496,6 +496,11 @@ export const modelDefinitions: BuilderModelDefinition[] = [
       text("meetingTime"),
       text("location"),
       richText("agenda"),
+      file("agendaUrl", ["pdf", "doc", "docx"], {
+        friendlyName: "Agenda file (PDF)",
+        helperText:
+          'Upload the agenda here, before or after the meeting. Until the meeting date it shows on the site as "Proposed Agenda". Replace the file to update it.',
+      }),
       tags("attendees"),
       bool("isPublic", true),
       richText("minutes"),
