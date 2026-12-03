@@ -192,9 +192,9 @@ const TownEventsListInner = ({ itemsPerPage = 10, showFilters = true }: TownEven
   };
 
   const currentYear = new Date().getFullYear();
-  // Derive from data so an archive year can never silently drop off the list.
+  // Always offer last year (so 2025 archive uploads have a filter) and derive the rest from data.
   const years = useMemo(() => {
-    const set = new Set<number>([currentYear, currentYear + 1]);
+    const set = new Set<number>([currentYear - 1, currentYear, currentYear + 1]);
     if (year) set.add(Number(year));
     for (const event of allEvents) {
       const d = safeDate(event.eventDate);
