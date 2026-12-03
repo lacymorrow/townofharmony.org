@@ -14,6 +14,7 @@ import { townContactConfirmationEmail, townContactNotificationEmail } from "@/li
 import { getEmailTownSettings } from "@/lib/email-town-settings";
 import { logger } from "@/lib/logger";
 import { resend } from "@/lib/resend";
+import { assessSubmissionContent } from "@/server/services/contact-abuse-guard";
 import { isTurnstileConfigured, verifyTurnstileToken } from "@/lib/turnstile";
 import {
   checkContactFormRateLimit,
@@ -180,6 +181,18 @@ export async function submitTownContactForm(
     return { success: false, error: "Please select an inquiry type" };
   }
   const inquiryLabel = matched.label;
+
+  // LAC-6012 content rules. Before the rate limit so a person who fixes their
+  // message does not burn an hourly slot. Every rule explains itself.
+  const verdict = assessSubmissionContent({ name: `${firstName} ${lastName}`, message });
+  if (verdict.action === "reject") {
+    logger.warn("Town contact form blocked", {
+      context: "town-contact-form",
+      ip,
+      reason: verdict.reason,
+    });
+    return { success: false, error: verdict.message };
+  }
 
   const rateLimit = await checkContactFormRateLimit(ip, "town-contact-form");
   if (!rateLimit.allowed) {
