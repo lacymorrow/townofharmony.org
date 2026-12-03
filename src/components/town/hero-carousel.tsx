@@ -23,7 +23,7 @@ export interface HeroChromeProps {
 }
 
 const DEFAULT_BADGE_TEXT = "Est. 1927 · Iredell County";
-const DEFAULT_SECONDARY_CTA_TEXT = "Meeting Agendas";
+const DEFAULT_SECONDARY_CTA_TEXT = "Meetings";
 const DEFAULT_SECONDARY_CTA_HREF = "/meetings";
 
 interface HeroCarouselProps extends HeroChromeProps {

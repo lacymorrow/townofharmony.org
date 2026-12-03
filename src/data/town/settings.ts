@@ -44,7 +44,7 @@ export const settings: TownSettings = {
   },
   homepage: {
     heroBadgeText: "Est. 1927 · Iredell County",
-    heroSecondaryCtaText: "Meeting Agendas",
+    heroSecondaryCtaText: "Meetings",
     heroSecondaryCtaHref: "/meetings",
     quickLinksHeading: "Town Services",
     quickLinksSubheading: "Find what you need quickly",
