@@ -192,7 +192,16 @@ const TownEventsListInner = ({ itemsPerPage = 10, showFilters = true }: TownEven
   };
 
   const currentYear = new Date().getFullYear();
-  const years = [String(currentYear), String(currentYear + 1)];
+  // Derive from data so an archive year can never silently drop off the list.
+  const years = useMemo(() => {
+    const set = new Set<number>([currentYear, currentYear + 1]);
+    if (year) set.add(Number(year));
+    for (const event of allEvents) {
+      const d = safeDate(event.eventDate);
+      if (d) set.add(d.getFullYear());
+    }
+    return [...set].sort((a, b) => b - a).map(String);
+  }, [allEvents, currentYear, year]);
 
   return (
     <section className="bg-cream py-12">
