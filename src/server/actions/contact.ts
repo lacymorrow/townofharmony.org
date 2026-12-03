@@ -7,6 +7,7 @@ import { logger } from "@/lib/logger";
 import { resend } from "@/lib/resend";
 import { isTurnstileConfigured, verifyTurnstileToken } from "@/lib/turnstile";
 import { addContactToAudience } from "@/server/actions/subscribe";
+import { assessSubmissionContent, isHoneypotTripped } from "@/server/services/contact-abuse-guard";
 import {
   checkContactFormRateLimit,
   getClientIp,
@@ -25,7 +26,7 @@ export async function submitContactForm(formData: FormData) {
 
     // Fail closed (LAC-3546): the soft-fail from LAC-980/LAC-1265 let bots
     // POST the action directly with no token and still reach staff inboxes.
-    if (formData.get("website")) {
+    if (isHoneypotTripped(formData)) {
       logger.warn("Honeypot triggered", { context: "contact-form", ip, action: "dropped" });
       // Fake success so bots don't learn to leave the field empty.
       return { success: true };
@@ -61,11 +62,6 @@ export async function submitContactForm(formData: FormData) {
       return { success: false, error: "Please take a moment before submitting." };
     }
 
-    const rateLimit = await checkContactFormRateLimit(ip, "contact-form");
-    if (!rateLimit.allowed) {
-      return { success: false, error: rateLimit.error };
-    }
-
     const data = {
       name: formData.get("name"),
       contactInfo: formData.get("contactInfo"),
@@ -74,6 +70,19 @@ export async function submitContactForm(formData: FormData) {
     };
 
     const validatedData = contactFormSchema.parse(data);
+
+    // LAC-6012 content rules. Before the rate limit so a person who fixes their
+    // message does not burn an hourly slot. Every rule explains itself.
+    const verdict = assessSubmissionContent(validatedData);
+    if (verdict.action === "reject") {
+      logger.warn("Contact form blocked", { context: "contact-form", ip, reason: verdict.reason });
+      return { success: false, error: verdict.message };
+    }
+
+    const rateLimit = await checkContactFormRateLimit(ip, "contact-form");
+    if (!rateLimit.allowed) {
+      return { success: false, error: rateLimit.error };
+    }
 
     if (!resend) {
       console.warn("Resend client not initialized - RESEND_API_KEY not set");
