@@ -16,6 +16,7 @@ const MEETING_TYPE_LABELS: Record<string, string> = {
   Council: "Town Council",
   Planning: "Planning",
   "Public Hearing": "Public Hearing",
+  "Special Meeting": "Special Meeting",
 };
 
 const STATUS_LABELS: Record<string, string> = {

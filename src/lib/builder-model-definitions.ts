@@ -491,7 +491,7 @@ export const modelDefinitions: BuilderModelDefinition[] = [
     fields: [
       text("title", true),
       text("slug", true),
-      enumText("type", ["Council", "Planning", "Public Hearing"]),
+      enumText("type", ["Council", "Planning", "Public Hearing", "Special Meeting"]),
       date("meetingDate"),
       text("meetingTime"),
       text("location"),

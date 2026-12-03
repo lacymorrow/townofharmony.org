@@ -12,6 +12,7 @@ const typeColors: Record<string, string> = {
   Council: "bg-sage/15 text-sage-dark border-sage/30",
   Planning: "bg-wheat/30 text-sage-dark border-wheat/50",
   "Public Hearing": "bg-barn-red/10 text-barn-red border-barn-red/20",
+  "Special Meeting": "bg-primary/10 text-primary border-primary/20",
 };
 
 const safeArray = (arr: unknown): string[] => (Array.isArray(arr) ? arr : []);
