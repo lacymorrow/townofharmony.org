@@ -1,4 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import {
+  COMMUNITY_CENTER_EQUIPMENT,
+  COMMUNITY_CENTER_EQUIPMENT_NOTE,
+  COMMUNITY_CENTER_GUIDELINES_PDF_PATH,
+  COMMUNITY_CENTER_RULES,
+} from "@/data/town/community-center-guidelines";
+import { getCommunityCenterPhotos } from "@/lib/community-center-photos";
 import { CommunityCenterReservationForm } from "@/components/modules/town/community-center-reservation-form";
 import { siteConfig } from "@/config/site-config";
 import { getMapUrl } from "@/lib/map-utils";
@@ -22,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CommunityCenterReservationPage() {
-  const settings = await getBuilderSettings();
+  const [settings, photos] = await Promise.all([getBuilderSettings(), getCommunityCenterPhotos()]);
   return (
     <article className="bg-cream py-12">
       <div className="container mx-auto max-w-3xl px-4">
@@ -73,37 +81,55 @@ export default async function CommunityCenterReservationPage() {
           </p>
         </div>
 
+        {photos.length > 0 && (
+          <section aria-label="Community Center photos" className="mb-8">
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {photos.map((photo) => (
+                <li key={photo.src}>
+                  <figure>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={800}
+                      height={600}
+                      sizes="(min-width: 768px) 384px, 100vw"
+                      className="h-auto w-full rounded border border-stone object-cover"
+                    />
+                    {photo.caption && (
+                      <figcaption className="mt-1 text-sm text-[#4A4640]">
+                        {photo.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p className="mb-6">
+          <a
+            href={COMMUNITY_CENTER_GUIDELINES_PDF_PATH}
+            download
+            className="inline-flex items-center gap-2 rounded bg-sage-dark px-4 py-2 font-semibold text-white hover:opacity-90"
+          >
+            Download the guidelines (PDF)
+          </a>
+        </p>
+
         <h2 className="mb-3 font-serif text-2xl font-bold text-sage-dark">Equipment Included</h2>
         <ul className="mb-6 list-inside list-disc space-y-1 text-[#2D2A24]">
-          <li>Tables and chairs for up to 120 guests</li>
-          <li>Children's high chairs</li>
-          <li>Electric range, microwave, refrigerator</li>
-          <li>Paper towels, trash bags, broom, mop</li>
+          {COMMUNITY_CENTER_EQUIPMENT.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
-        <p className="mb-6 text-sm text-[#4A4640]">
-          No cleaning supplies, dishcloths, eating/serving utensils, dishes, or glasses are
-          provided. Grills are furnished in the park; personal grills and fryers are not allowed on
-          the premises.
-        </p>
+        <p className="mb-6 text-sm text-[#4A4640]">{COMMUNITY_CENTER_EQUIPMENT_NOTE}</p>
 
         <h2 className="mb-3 font-serif text-2xl font-bold text-sage-dark">Reservation Rules</h2>
         <ul className="mb-6 list-inside list-disc space-y-1 text-[#2D2A24]">
-          <li>Available for rental between 10:00 AM and 10:00 PM</li>
-          <li>Reservation application and payment must be received when the reservation is made</li>
-          <li>Cancellation must be made no less than 30 days before the reservation date</li>
-          <li>Maximum capacity per Fire Code: 120 people</li>
-          <li>
-            Application does not include the Tomlinson-Moore Family Park picnic shelter (separate
-            application)
-          </li>
-          <li>No alcohol, drugs, firearms, or animals</li>
-          <li>No loud noise — only small stereo systems permitted</li>
-          <li>No smoking inside the Community Center</li>
-          <li>No nails, screws, staples, or tape on walls, woodwork, floors, or ceiling</li>
-          <li>
-            Day-before decoration available 3:00 PM – 5:00 PM for an additional $50 (only if the
-            building is unrented that day)
-          </li>
+          {COMMUNITY_CENTER_RULES.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
 
         <h2
