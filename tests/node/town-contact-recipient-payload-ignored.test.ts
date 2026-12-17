@@ -94,7 +94,7 @@ const validTownSubmission = {
 const validReservation = {
   firstName: "Jane",
   email: RESIDENT_EMAIL,
-  eventDate: "2026-10-01",
+  eventDate: "2099-10-01",
   startTime: "10:00",
   endTime: "14:00",
   eventPurpose: "Family reunion",

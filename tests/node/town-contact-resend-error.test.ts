@@ -81,7 +81,7 @@ describe("community center reservation reports a rejected Resend send", () => {
     const result = await submitCommunityCenterReservation({
       firstName: "Jane",
       email: "jane@townresident.example",
-      eventDate: "2026-10-01",
+      eventDate: "2099-10-01",
       startTime: "10:00",
       endTime: "14:00",
       eventPurpose: "Family reunion",
