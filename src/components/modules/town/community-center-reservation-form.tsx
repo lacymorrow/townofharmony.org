@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Turnstile } from "@/components/turnstile";
 import {
+  getTownToday,
+  RESERVATION_CLOSE_TIME,
+  RESERVATION_OPEN_TIME,
+  validateReservationWindow,
+} from "@/lib/reservation-window";
+import {
   type CommunityCenterReservationFormData,
   submitCommunityCenterReservation,
 } from "@/server/actions/community-center-reservation";
@@ -33,6 +39,9 @@ export const CommunityCenterReservationForm = () => {
   const [submitted, setSubmitted] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
+  // Set after mount: the page may be statically cached, so "today" can't be baked in at build.
+  const [minDate, setMinDate] = useState<string>();
+  useEffect(() => setMinDate(getTownToday()), []);
   const turnstileTokenRef = useRef<string | null>(null);
   const turnstileResetRef = useRef<(() => void) | null>(null);
   const [turnstileFailed, setTurnstileFailed] = useState(false);
@@ -68,6 +77,14 @@ export const CommunityCenterReservationForm = () => {
     if (!form.get("eventDate")) errs.eventDate = "Please choose a date for your event";
     if (!form.get("startTime")) errs.startTime = "Please choose a start time";
     if (!form.get("endTime")) errs.endTime = "Please choose an end time";
+    if (!errs.eventDate && !errs.startTime && !errs.endTime) {
+      const problem = validateReservationWindow({
+        eventDate: form.get("eventDate") as string,
+        startTime: form.get("startTime") as string,
+        endTime: form.get("endTime") as string,
+      });
+      if (problem) errs[problem.field] = problem.message;
+    }
     const purpose = ((form.get("eventPurpose") as string) ?? "").trim();
     if (purpose.length < 3) errs.eventPurpose = "Please describe the event or purpose";
     const attendanceRaw = ((form.get("expectedAttendance") as string) ?? "").trim();
@@ -256,6 +273,7 @@ export const CommunityCenterReservationForm = () => {
           id="eventDate"
           name="eventDate"
           type="date"
+          min={minDate}
           required
           aria-invalid={!!errors.eventDate}
           aria-describedby={errors.eventDate ? "eventDate-error" : undefined}
@@ -275,6 +293,8 @@ export const CommunityCenterReservationForm = () => {
             id="startTime"
             name="startTime"
             type="time"
+            min={RESERVATION_OPEN_TIME}
+            max={RESERVATION_CLOSE_TIME}
             required
             aria-invalid={!!errors.startTime}
             aria-describedby={errors.startTime ? "startTime-error" : undefined}
@@ -287,6 +307,8 @@ export const CommunityCenterReservationForm = () => {
             id="endTime"
             name="endTime"
             type="time"
+            min={RESERVATION_OPEN_TIME}
+            max={RESERVATION_CLOSE_TIME}
             required
             aria-invalid={!!errors.endTime}
             aria-describedby={errors.endTime ? "endTime-error" : undefined}

@@ -57,7 +57,7 @@ import { submitCommunityCenterReservation } from "@/server/actions/community-cen
 const validSubmission = {
   firstName: "Jane",
   email: "jane@harmonyresident.org",
-  eventDate: "2026-10-01",
+  eventDate: "2099-10-01",
   startTime: "10:00",
   endTime: "14:00",
   eventPurpose: "Family reunion",
@@ -194,5 +194,44 @@ describe("submitCommunityCenterReservation bot protection", () => {
 
     expect(result.success).toBe(false);
     expect(sendMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("submitCommunityCenterReservation date and time rules (LAC-10333)", () => {
+  const submit = (overrides: Record<string, string>) =>
+    submitCommunityCenterReservation({
+      ...validSubmission,
+      turnstileToken: "good-token",
+      ...overrides,
+    });
+
+  it.each([
+    ["a past date", { eventDate: "2020-01-01" }, "future date"],
+    ["end before start", { startTime: "14:00", endTime: "12:00" }, "after the start"],
+    ["end equal to start", { startTime: "12:00", endTime: "12:00" }, "after the start"],
+    ["start before 10 AM", { startTime: "09:30" }, "10 AM to 10 PM"],
+    ["end after 10 PM", { endTime: "22:30" }, "10 AM to 10 PM"],
+  ])("rejects %s without sending mail", async (_label, overrides, message) => {
+    const result = await submit(overrides);
+    expect(result.success).toBe(false);
+    expect(result.error).toContain(message);
+    expect(sendMock).not.toHaveBeenCalled();
+  });
+
+  it("accepts the full 10 AM to 10 PM window", async () => {
+    const result = await submit({ startTime: "10:00", endTime: "22:00" });
+    expect(result.success).toBe(true);
+  });
+
+  it("judges 'today' in town time, not UTC", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      // 02:00 UTC on Dec 17 is still Dec 16 in New York.
+      vi.setSystemTime(new Date("2026-12-17T02:00:00Z"));
+      expect((await submit({ eventDate: "2026-12-16" })).success).toBe(true);
+      expect((await submit({ eventDate: "2026-12-15" })).success).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

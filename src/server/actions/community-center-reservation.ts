@@ -10,6 +10,7 @@ import {
 import { getEmailTownSettings } from "@/lib/email-town-settings";
 import { logger } from "@/lib/logger";
 import { resend } from "@/lib/resend";
+import { validateReservationWindow } from "@/lib/reservation-window";
 import { isTurnstileConfigured, verifyTurnstileToken } from "@/lib/turnstile";
 import {
   checkContactFormRateLimit,
@@ -67,6 +68,15 @@ const reservationSchema = z
     website: z.string().optional(),
     // No recipient fields: where this mail goes is a server decision, never a
     // payload one (LAC-3944 / LAC-4610). See resolveRecipients.
+  })
+  .superRefine((data, ctx) => {
+    const problem = validateReservationWindow(data);
+    if (problem)
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: problem.message,
+        path: [problem.field],
+      });
   })
   .refine((data) => Boolean(data.email) || Boolean(data.phone), {
     message: "Please provide an email address or a phone number so we can reply.",
