@@ -477,6 +477,14 @@ export const modelDefinitions: BuilderModelDefinition[] = [
         friendlyName: "Organizer",
         helperText: 'Organizer name (e.g. "Town of Harmony").',
       }),
+      list("photos", [
+        file("image", undefined, { friendlyName: "Photo" }),
+        text("caption", false, { helperText: "Optional. Also used as the photo's description." }),
+      ]),
+      url("videoUrl", {
+        friendlyName: "Video link",
+        helperText: "Optional. A YouTube or Vimeo link shows the video on the event page.",
+      }),
       emailField("contactEmail"),
       phone("contactPhone"),
       enumText("status", ["upcoming", "past", "cancelled"]),
