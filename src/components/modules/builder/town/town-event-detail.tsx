@@ -10,6 +10,7 @@ import type { TownEvent } from "@/data/town/types";
 import { resolveBuilderRef } from "@/data/town/types";
 import { useBuilderData } from "@/lib/builder-data";
 import { normalizeEventCategories } from "@/lib/event-categories";
+import { normalizeEventPhotos, resolveEventVideo } from "@/lib/event-gallery";
 import { findEventBySlug } from "@/lib/event-slug";
 import { deriveEventStatus, type EventDisplayStatus } from "@/lib/event-status";
 import { getMapUrl } from "@/lib/map-utils";
@@ -85,6 +86,8 @@ const TownEventDetailInner = ({ slug: slugProp }: TownEventDetailProps) => {
     );
   }
 
+  const photos = normalizeEventPhotos(event.photos, event.title);
+  const video = resolveEventVideo(event.videoUrl);
   const displayStatus = deriveEventStatus(event);
   const parsedDate = safeDate(event.eventDate);
   const eventDate = parsedDate
@@ -251,6 +254,54 @@ const TownEventDetailInner = ({ slug: slugProp }: TownEventDetailProps) => {
             className="prose prose-lg max-w-none leading-relaxed text-sage-dark/85 prose-headings:font-serif prose-headings:text-sage-dark prose-a:text-sage prose-a:hover:text-sage-dark prose-strong:text-sage-dark"
             dangerouslySetInnerHTML={{ __html: sanitizeHtml(event.content) }}
           />
+        )}
+
+        {video && (
+          <div className="mt-10">
+            <h2 className="mb-4 font-serif text-2xl font-bold text-sage-dark">Video</h2>
+            {video.kind === "embed" ? (
+              <iframe
+                src={video.src}
+                title={`${event.title} video`}
+                className="aspect-video w-full rounded-xl border border-stone"
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            ) : (
+              <a
+                href={video.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-sage px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-sage-dark"
+              >
+                Watch the video
+              </a>
+            )}
+          </div>
+        )}
+
+        {photos.length > 0 && (
+          <div className="mt-10">
+            <h2 className="mb-4 font-serif text-2xl font-bold text-sage-dark">Photos</h2>
+            <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+              {photos.map((photo) => (
+                <li key={photo.src}>
+                  <LightboxImage
+                    src={photo.src}
+                    alt={photo.alt}
+                    wrapperClassName="rounded-xl w-full"
+                    className="aspect-[4/3] h-auto w-full object-cover"
+                    width={600}
+                    height={450}
+                  />
+                  {photo.caption && (
+                    <p className="mt-1 text-sm text-sage-dark/70">{photo.caption}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
     </section>

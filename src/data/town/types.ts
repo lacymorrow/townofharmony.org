@@ -42,6 +42,8 @@ export interface TownEvent {
   description: string;
   content: string;
   featuredImage: string | null;
+  photos?: { image?: string; caption?: string }[];
+  videoUrl?: string;
   eventDate: string;
   eventTime: string;
   endTime: string;
