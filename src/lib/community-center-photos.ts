@@ -24,12 +24,12 @@ export async function getCommunityCenterPhotos(): Promise<CommunityCenterPhoto[]
       limit: 20,
     });
     const photos = results
-      .filter((entry) => typeof entry.data.image === "string" && entry.data.image.trim() !== "")
-      .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
+      .filter((entry) => typeof entry.image === "string" && entry.image.trim() !== "")
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
       .map((entry) => ({
-        src: entry.data.image as string,
-        alt: entry.data.alt?.trim() || entry.data.caption?.trim() || "Harmony Community Center",
-        caption: entry.data.caption?.trim() || undefined,
+        src: entry.image as string,
+        alt: entry.alt?.trim() || entry.caption?.trim() || "Harmony Community Center",
+        caption: entry.caption?.trim() || undefined,
       }));
     if (photos.length > 0) return photos;
   } catch {
