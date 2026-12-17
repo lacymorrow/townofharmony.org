@@ -55,8 +55,8 @@ describe("HeroCarousel", () => {
     ];
     const html = renderToString(<HeroCarousel slides={blankCtaSlides} />);
 
-    expect(html).toContain("Discover Harmony");
-    expect(html).toContain('href="/history"');
+    expect(html).toContain("Our Team");
+    expect(html).toContain('href="/our-team"');
     // The primary CTA must never render as an empty anchor.
     expect(html).not.toContain('href=""');
   });
@@ -89,7 +89,7 @@ describe("HeroSingleSlide", () => {
 
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain("Welcome to the Town of Harmony");
-    expect(html).toContain("Discover Harmony");
+    expect(html).toContain("Our Team");
   });
 
   it("renders the slide's copy when one slide exists", () => {

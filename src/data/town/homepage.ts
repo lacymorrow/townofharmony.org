@@ -9,8 +9,8 @@ export const homepage: TownHomepage = {
       description:
         "Established in 1927, our charming town in Iredell County, North Carolina continues to be a beacon of community spirit and southern hospitality.",
       image: mediaUrls["hero-welcome"],
-      ctaText: "Discover Our History",
-      ctaHref: "/history",
+      ctaText: "Our Team",
+      ctaHref: "/our-team",
     },
     {
       title: "Community Events & Activities",

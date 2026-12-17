@@ -23,8 +23,8 @@ export const TownHeroBanner = ({
   title = "Welcome to the Town of Harmony",
   subtitle = "Where Harmony LIVES and SINGS! A proud community rooted in southern tradition, natural beauty, and neighborly spirit.",
   image,
-  ctaText = "Discover Harmony",
-  ctaHref = "/history",
+  ctaText = "Our Team",
+  ctaHref = "/our-team",
 }: TownHeroBannerProps) => {
   return (
     <section className="relative overflow-hidden bg-gradient-to-r from-sage-deep via-sage-dark to-sage text-white">

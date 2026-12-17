@@ -85,6 +85,6 @@ describe("hero image failure fallback", () => {
     fireEvent.error(screen.getByAltText(slide.title));
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(slide.title);
-    expect(screen.getByText("Discover Harmony")).toBeInTheDocument();
+    expect(screen.getByText("Our Team")).toBeInTheDocument();
   });
 });
