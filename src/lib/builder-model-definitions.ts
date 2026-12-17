@@ -581,6 +581,23 @@ export const modelDefinitions: BuilderModelDefinition[] = [
     ],
   },
 
+  // --- Community Center photos (LAC-10329) ---
+  {
+    name: "town-community-center-photo",
+    kind: "data",
+    nameField: "caption",
+    helperText:
+      "Photos shown on /resources/community-center-reservation. Add one entry per photo. With none published, the page shows the built-in exterior photo.",
+    fields: [
+      file("image"),
+      text("alt", false, {
+        helperText: "Describe the photo for screen readers, e.g. 'Main hall set up for a wedding'.",
+      }),
+      text("caption"),
+      num("order"),
+    ],
+  },
+
   // --- Homepage ---
   {
     name: "town-homepage-slide",

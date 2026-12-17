@@ -27,6 +27,7 @@ type Validator = (data: Record<string, unknown>) => string | null;
 const IDENTITY_FIELDS: Record<string, string[]> = {
   "town-announcement": ["title"],
   "town-business": ["name"],
+  "town-community-center-photo": ["image"],
   "town-contact-inquiry-type": ["label"],
   "town-election": ["title"],
   "town-emergency-service": ["title"],
