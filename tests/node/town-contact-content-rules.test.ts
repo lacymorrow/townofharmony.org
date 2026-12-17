@@ -64,7 +64,9 @@ describe("submitTownContactForm content rules", () => {
   it("rejects a digits-only message and sends nothing", async () => {
     const result = await submitTownContactForm({ ...base, message: "5115115958" });
     expect(result.success).toBe(false);
-    expect(result).toMatchObject({ error: "Could you add a little more detail about what you need?" });
+    expect(result).toMatchObject({
+      error: "Could you add a little more detail about what you need?",
+    });
     expect(sendMock).not.toHaveBeenCalled();
   });
 

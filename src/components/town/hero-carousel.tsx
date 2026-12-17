@@ -226,8 +226,8 @@ function HeroTextColumn({
   const description =
     firstNonEmpty(slide?.description) ??
     "Where Harmony LIVES and SINGS! A proud community rooted in southern tradition, natural beauty, and neighborly spirit.";
-  const ctaText = firstNonEmpty(slide?.ctaText) ?? "Discover Harmony";
-  const ctaHref = firstNonEmpty(slide?.ctaHref) ?? "/history";
+  const ctaText = firstNonEmpty(slide?.ctaText) ?? "Our Team";
+  const ctaHref = firstNonEmpty(slide?.ctaHref) ?? "/our-team";
   const resolvedBadge = firstNonEmpty(badgeText) ?? DEFAULT_BADGE_TEXT;
   const resolvedSecondaryText = firstNonEmpty(secondaryCtaText) ?? DEFAULT_SECONDARY_CTA_TEXT;
   const resolvedSecondaryHref = firstNonEmpty(secondaryCtaHref) ?? DEFAULT_SECONDARY_CTA_HREF;

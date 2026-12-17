@@ -408,8 +408,8 @@ registerComponent(TownHeroBanner, {
     { name: "title", type: "string", defaultValue: "Welcome to the Town of Harmony" },
     { name: "subtitle", type: "string", defaultValue: "Where Harmony LIVES and SINGS!" },
     { name: "image", type: "file", allowedFileTypes: ["jpeg", "png", "webp"] },
-    { name: "ctaText", type: "string", defaultValue: "Discover Harmony" },
-    { name: "ctaHref", type: "url", defaultValue: "/history" },
+    { name: "ctaText", type: "string", defaultValue: "Our Team" },
+    { name: "ctaHref", type: "url", defaultValue: "/our-team" },
   ],
 });
 
